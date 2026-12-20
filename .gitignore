@@ -1,2 +1,4 @@
 supabase/secrets.sql
 supabase/.admin-sifre.txt
+test/scan.json
+test/out/
