@@ -41,7 +41,7 @@
     const go = el("button",{class:"btn primary block", disabled:true, onclick:()=>startSession(kind)}, "Teste başla →");
     agree.onchange = ()=>{ go.disabled = !agree.checked; };
     app.innerHTML = "";
-    app.append(
+    app.append(...[
       el("section",{class:"hero"},
         el("div",{class:"eyebrow reveal"},"İkinci el alırken · 10 dakikada"),
         el("h1",{class:"reveal", html:'Almadan önce <span class="hl">test et.</span>'}),
@@ -64,7 +64,7 @@
       ),
       go,
       el("p",{class:"small", style:{marginTop:"14px", textAlign:"center"}}, "İpucu: telefonda ", el("b",null,"Paylaş › Ana Ekrana Ekle"), " ile uygulama gibi kullanabilirsin.")
-    );
+    ].filter(Boolean));
   }
 
   // ---------------- 2. cihaz kartı ----------------

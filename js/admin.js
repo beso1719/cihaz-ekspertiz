@@ -20,10 +20,10 @@
       start();
     };
     inp.addEventListener("keydown", e=>{ if(e.key==="Enter") go(); });
-    app.append(el("div",{class:"eyebrow"},"Yönetim"), el("h2",{style:{margin:"6px 0 14px"}},"Giriş"),
+    app.append(...[el("div",{class:"eyebrow"},"Yönetim"), el("h2",{style:{margin:"6px 0 14px"}},"Giriş"),
       err ? el("div",{class:"alert"}, err) : null,
       inp, el("label",{class:"check", style:{marginTop:"12px"}}, keep, el("span",null,"Bu cihazda hatırla")),
-      el("button",{class:"btn primary block", style:{marginTop:"14px"}, onclick:go}, "Gir"));
+      el("button",{class:"btn primary block", style:{marginTop:"14px"}, onclick:go}, "Gir")].filter(Boolean));
     inp.focus();
   }
 
