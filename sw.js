@@ -1,5 +1,5 @@
 // Çevrimdışı açılış: önce ağ, olmazsa önbellek
-const CACHE = "ek-v2";
+const CACHE = "ek-v3";
 const SHELL = ["./","index.html","css/app.css","js/config.js","js/ui.js","js/db.js","js/device.js","js/runner.js","js/report.js",
   "js/tests/ekran.js","js/tests/dokunmatik.js","js/tests/ses.js","js/tests/kamera.js","js/tests/sensor.js","js/tests/giris.js",
   "js/tests/guc.js","js/tests/perf.js","js/tests/kontrol.js","js/app.js","assets/icon.svg","assets/icon-192.png","manifest.webmanifest"];

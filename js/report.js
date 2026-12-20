@@ -26,7 +26,7 @@
       : { t:"Temiz görünüyor", c:"var(--ok)", d:"Test edilen parçalarda sorun bulunmadı." };
     if(c.score>=72) return { t:"Küçük kusurlar var", c:"var(--ok)", d:"Şüpheli maddeleri gözden geçir, pazarlıkta kullan." };
     if(c.score>=50) return { t:"Dikkat: arızalı parça", c:"var(--warn)", d:"Tamir masrafını fiyattan düşmeden alma." };
-    return { t:"Önerilmez", c:"var(--bad)", d:"Birden fazla ciddi arıza var." };
+    return { t:"Önerilmez", c:"var(--bad)", d: c.sum.bozuk.length>1 ? "Birden fazla ciddi arıza var." : "Ciddi arıza var; test edilen parçaların çoğu sorunlu." };
   }
 
   // ---- PC betiği sonucunu rapor satırlarına çevir ----
