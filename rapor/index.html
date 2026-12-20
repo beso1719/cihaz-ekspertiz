@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+<meta name="robots" content="noindex">
+<title>Ekspertiz raporu · Cihaz Ekspertiz</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="5" fill="#17140f"/><path d="M9 16.5l4.5 4.5L23 11" stroke="#ff5b1f" stroke-width="3.6" stroke-linecap="square"/></svg>Cihaz Ekspertiz</a>
+  <div class="fisno" id="fisno"></div>
+</header>
+<main class="wrap" id="app"><p><span class="spinner"></span> Rapor yükleniyor…</p></main>
+<script src="../js/config.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/db.js"></script>
+<script src="../js/report.js"></script>
+<script>
+(async function(){
+  const app = document.getElementById("app");
+  const id = new URLSearchParams(location.search).get("id");
+  if(!id || !/^[0-9a-f-]{36}$/i.test(id)){ app.innerHTML = "<h2>Rapor bulunamadı</h2><p>Link eksik ya da hatalı.</p>"; return; }
+  try{
+    const rep = await DB.getReport(id);
+    if(!rep){ app.innerHTML = "<h2>Rapor bulunamadı</h2>"; return; }
+    document.getElementById("fisno").innerHTML = "FİŞ NO<b>"+UI.esc(rep.code||"")+"</b>";
+    app.innerHTML = "";
+    const box = UI.el("div"); app.append(box);
+    Report.render(box, rep);
+    app.append(UI.el("div",{class:"row noprint", style:{marginTop:"18px"}},
+      UI.el("button",{class:"btn", onclick:()=>print()},"PDF / Yazdır"),
+      UI.el("a",{class:"btn primary", href:"../"},"Kendi cihazını test et →")));
+    document.title = (rep.model||"Cihaz") + " · Ekspertiz raporu";
+  }catch(e){
+    app.innerHTML = "<h2>Rapor açılamadı</h2><p class='small'>"+UI.esc(e.message)+"</p>";
+  }
+})();
+</script>
+</body>
+</html>
